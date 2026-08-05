@@ -1,8 +1,13 @@
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app import models, schemas
-from app.models import Demand, DemandStatus
+from app import schemas
+from app.models import (
+    STATUS_CONCLUIDA,
+    STATUS_EM_ANDAMENTO,
+    STATUS_PENDENTE,
+    Demand,
+)
 
 
 def create_demand(db: Session, data: schemas.DemandCreate) -> Demand:
@@ -20,26 +25,26 @@ def get_demand(db: Session, demand_id: int) -> Demand | None:
 def list_demands(
     db: Session,
     *,
-    status: DemandStatus | None = None,
-    requester: str | None = None,
-    impact: int | None = None,
+    status: str | None = None,
+    solicitante: str | None = None,
+    impacto: int | None = None,
 ) -> list[Demand]:
     """Lista demandas aplicando filtros opcionais.
 
     A ordenação por prioridade `(impacto * 2 + urgência)` é feita no banco,
-    da maior para a menor, para manter a regra no servidor.
+    da maior para a menor, mantendo a regra no servidor.
     """
     stmt = select(Demand)
 
     if status is not None:
         stmt = stmt.where(Demand.status == status)
-    if requester is not None:
-        stmt = stmt.where(Demand.requester.ilike(f"%{requester}%"))
-    if impact is not None:
-        stmt = stmt.where(Demand.impact == impact)
+    if solicitante is not None:
+        stmt = stmt.where(Demand.solicitante.ilike(f"%{solicitante}%"))
+    if impacto is not None:
+        stmt = stmt.where(Demand.impacto == impacto)
 
-    priority_expr = (Demand.impact * 2) + Demand.urgency
-    stmt = stmt.order_by(priority_expr.desc(), Demand.created_at.desc())
+    prioridade_expr = (Demand.impacto * 2) + Demand.urgencia
+    stmt = stmt.order_by(prioridade_expr.desc(), Demand.data_criacao.desc())
 
     return list(db.execute(stmt).scalars().all())
 
@@ -54,9 +59,7 @@ def update_demand(
     return demand
 
 
-def update_status(
-    db: Session, demand: Demand, status: DemandStatus
-) -> Demand:
+def update_status(db: Session, demand: Demand, status: str) -> Demand:
     demand.status = status
     db.commit()
     db.refresh(demand)
@@ -75,7 +78,7 @@ def get_summary(db: Session) -> schemas.DemandSummary:
     counts = {status: count for status, count in rows}
     return schemas.DemandSummary(
         total=sum(counts.values()),
-        pending=counts.get(DemandStatus.PENDENTE, 0),
-        in_progress=counts.get(DemandStatus.EM_ANDAMENTO, 0),
-        completed=counts.get(DemandStatus.CONCLUIDA, 0),
+        pendentes=counts.get(STATUS_PENDENTE, 0),
+        em_andamento=counts.get(STATUS_EM_ANDAMENTO, 0),
+        concluidas=counts.get(STATUS_CONCLUIDA, 0),
     )

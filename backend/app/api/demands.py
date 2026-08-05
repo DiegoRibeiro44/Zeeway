@@ -3,20 +3,20 @@ from sqlalchemy.orm import Session
 
 from app import crud, schemas
 from app.database import get_db
-from app.models import DemandStatus
+from app.schemas import DemandStatusLiteral
 
 router = APIRouter(prefix="/demands", tags=["demands"])
 
 
-@router.get("", response_model=list[schemas.DemandRead])
+@router.get("", response_model=list[schemas.DemandResponse])
 def list_demands(
-    status_filter: DemandStatus | None = Query(None, alias="status"),
-    requester: str | None = Query(None),
-    impact: int | None = Query(None, ge=1, le=5),
+    status_filter: DemandStatusLiteral | None = Query(None, alias="status"),
+    solicitante: str | None = Query(None),
+    impacto: int | None = Query(None, ge=1, le=5),
     db: Session = Depends(get_db),
 ):
     return crud.list_demands(
-        db, status=status_filter, requester=requester, impact=impact
+        db, status=status_filter, solicitante=solicitante, impacto=impacto
     )
 
 
@@ -25,7 +25,9 @@ def get_summary(db: Session = Depends(get_db)):
     return crud.get_summary(db)
 
 
-@router.post("", response_model=schemas.DemandRead, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "", response_model=schemas.DemandResponse, status_code=status.HTTP_201_CREATED
+)
 def create_demand(data: schemas.DemandCreate, db: Session = Depends(get_db)):
     return crud.create_demand(db, data)
 
@@ -39,12 +41,12 @@ def _get_or_404(db: Session, demand_id: int):
     return demand
 
 
-@router.get("/{demand_id}", response_model=schemas.DemandRead)
+@router.get("/{demand_id}", response_model=schemas.DemandResponse)
 def get_demand(demand_id: int, db: Session = Depends(get_db)):
     return _get_or_404(db, demand_id)
 
 
-@router.put("/{demand_id}", response_model=schemas.DemandRead)
+@router.put("/{demand_id}", response_model=schemas.DemandResponse)
 def update_demand(
     demand_id: int, data: schemas.DemandUpdate, db: Session = Depends(get_db)
 ):
@@ -52,7 +54,7 @@ def update_demand(
     return crud.update_demand(db, demand, data)
 
 
-@router.patch("/{demand_id}/status", response_model=schemas.DemandRead)
+@router.patch("/{demand_id}/status", response_model=schemas.DemandResponse)
 def update_status(
     demand_id: int,
     data: schemas.DemandStatusUpdate,
