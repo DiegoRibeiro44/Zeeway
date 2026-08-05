@@ -9,6 +9,7 @@ interface DemandsTableProps {
   demands: Demand[];
   isLoading: boolean;
   error?: string;
+  hasActiveFilters?: boolean;
   onStatusChange: (id: number, status: DemandStatus) => Promise<void>;
   onDelete: (id: number) => Promise<void>;
 }
@@ -184,6 +185,7 @@ export default function DemandsTable({
   demands,
   isLoading,
   error,
+  hasActiveFilters = false,
   onStatusChange,
   onDelete,
 }: DemandsTableProps) {
@@ -231,7 +233,9 @@ export default function DemandsTable({
   if (demands.length === 0) {
     return (
       <div className="rounded-lg border border-dashed border-gray-300 p-8 text-center text-gray-500">
-        Nenhuma demanda encontrada
+        {hasActiveFilters
+          ? "Nenhum resultado com esses filtros"
+          : "Nenhuma demanda encontrada"}
       </div>
     );
   }

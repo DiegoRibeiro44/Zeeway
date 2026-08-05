@@ -5,7 +5,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import DemandDialog from "@/components/DemandDialog";
 import DemandsTable from "@/components/DemandsTable";
 import SummaryPanel from "@/components/SummaryPanel";
+import Toast from "@/components/Toast";
 import { demandService } from "@/lib/api";
+import { toast } from "@/lib/useToast";
 import {
   DEMAND_STATUS,
   IMPACT_LEVELS,
@@ -102,17 +104,20 @@ export default function HomePage() {
   }
 
   async function handleSaveDemand(data: DemandCreate) {
-    // Erros são propagados para o DemandDialog/DemandForm exibir e permitir retry.
+    // Erro é propagado para o DemandForm exibir inline e permitir retry;
+    // aqui apenas sinalizamos o sucesso.
     await demandService.createDemand(data);
     await Promise.all([loadDemands(), loadSummary()]);
+    toast.success("Demanda criada com sucesso.");
   }
 
   async function handleStatusChange(id: number, status: DemandStatus) {
     try {
       await demandService.updateStatus(id, status);
       await Promise.all([loadDemands(), loadSummary()]);
+      toast.success("Status atualizado.");
     } catch (err) {
-      setDemandsError(errorMessage(err));
+      toast.error(errorMessage(err));
     }
   }
 
@@ -120,8 +125,9 @@ export default function HomePage() {
     try {
       await demandService.deleteDemand(id);
       await Promise.all([loadDemands(), loadSummary()]);
+      toast.success("Demanda removida.");
     } catch (err) {
-      setDemandsError(errorMessage(err));
+      toast.error(errorMessage(err));
     }
   }
 
@@ -264,6 +270,7 @@ export default function HomePage() {
       <DemandsTable
         demands={demands}
         isLoading={isLoading}
+        hasActiveFilters={hasActiveFilters}
         onStatusChange={handleStatusChange}
         onDelete={handleDeleteDemand}
       />
@@ -283,6 +290,8 @@ export default function HomePage() {
         onClose={() => setIsDialogOpen(false)}
         onSubmit={handleSaveDemand}
       />
+
+      <Toast />
     </main>
   );
 }
