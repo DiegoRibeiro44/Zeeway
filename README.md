@@ -14,6 +14,24 @@ Aplicação web para registrar, organizar e priorizar demandas de produto.
 └── README.md
 ```
 
+## Executando com Docker
+
+Com [Docker](https://www.docker.com/) e Docker Compose instalados, na raiz do projeto:
+
+```bash
+docker-compose up --build
+```
+
+Isso sobe os dois serviços:
+
+- **Backend** (FastAPI): http://localhost:8000 — docs em http://localhost:8000/docs
+- **Frontend** (Next.js): http://localhost:3000
+
+Para parar: `Ctrl+C` e, opcionalmente, `docker-compose down`.
+
+> O backend usa SQLite; o arquivo `database.db` é criado dentro de `backend/`
+> (montado como volume), então os dados persistem entre execuções.
+
 ## Etapa 2 — Arquitetura
 
 As respostas da etapa teórica ficam em `ARQUITETURA.md` (a ser criado).

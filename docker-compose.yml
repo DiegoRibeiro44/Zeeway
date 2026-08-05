@@ -1,2 +1,27 @@
-# Placeholder de orquestração local — serviços serão definidos durante o desenvolvimento.
-services: {}
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./database.db
+    volumes:
+      - ./backend:/app
+      # Volume anônimo: impede que a .venv do host (binários do SO local)
+      # sombreie o ambiente do container.
+      - /app/.venv
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # URL usada pelo navegador do host para falar com o backend publicado.
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      # Preserva o node_modules instalado dentro da imagem (Linux) em vez do
+      # node_modules do host (que pode conter binários nativos incompatíveis).
+      - /app/node_modules
+    depends_on:
+      - backend
