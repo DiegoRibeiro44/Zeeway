@@ -5,8 +5,8 @@ import type {
   DemandCreate,
   DemandFilters,
   DemandStatus,
-  DemandSummary,
   DemandUpdate,
+  Summary,
 } from "@/lib/types";
 
 const baseURL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -58,7 +58,7 @@ export async function deleteDemand(id: number): Promise<void> {
   await api.delete(`/api/demands/${id}`);
 }
 
-export async function getSummary(): Promise<DemandSummary> {
-  const { data } = await api.get<DemandSummary>("/api/summary");
+export async function getSummary(): Promise<Summary> {
+  const { data } = await api.get<Summary>("/api/summary");
   return data;
 }

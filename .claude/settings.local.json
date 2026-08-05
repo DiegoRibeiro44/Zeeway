@@ -14,7 +14,8 @@
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: implement crud operations\")",
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: implement rest api endpoints\")",
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: add pydantic field validators\")",
-      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"test: add priority calculation tests\")"
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"test: add priority calculation tests\")",
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: setup frontend with nextjs and tailwind\")"
     ]
   }
 }
