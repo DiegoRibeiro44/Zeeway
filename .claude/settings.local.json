@@ -10,7 +10,8 @@
       "PowerShell($py = \\(Get-Command py -ErrorAction SilentlyContinue\\); if \\($py\\) { py --version } else { \"py launcher not found\" }; $p = \\(Get-Command python3 -ErrorAction SilentlyContinue\\); if \\($p\\) { $p.Source } else { \"python3 not found\" })",
       "Bash(git rm *)",
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: setup backend with fastapi and sqlalchemy\")",
-      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: add demand model and pydantic schemas\")"
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: add demand model and pydantic schemas\")",
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: implement crud operations\")"
     ]
   }
 }

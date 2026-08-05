@@ -15,7 +15,7 @@ def list_demands(
     impacto: int | None = Query(None, ge=1, le=5),
     db: Session = Depends(get_db),
 ):
-    return crud.list_demands(
+    return crud.get_demands_filtered(
         db, status=status_filter, solicitante=solicitante, impacto=impacto
     )
 
@@ -28,11 +28,12 @@ def get_summary(db: Session = Depends(get_db)):
 @router.post(
     "", response_model=schemas.DemandResponse, status_code=status.HTTP_201_CREATED
 )
-def create_demand(data: schemas.DemandCreate, db: Session = Depends(get_db)):
-    return crud.create_demand(db, data)
+def create_demand(demand: schemas.DemandCreate, db: Session = Depends(get_db)):
+    return crud.create_demand(db, demand)
 
 
-def _get_or_404(db: Session, demand_id: int):
+@router.get("/{demand_id}", response_model=schemas.DemandResponse)
+def get_demand(demand_id: int, db: Session = Depends(get_db)):
     demand = crud.get_demand(db, demand_id)
     if demand is None:
         raise HTTPException(
@@ -41,17 +42,18 @@ def _get_or_404(db: Session, demand_id: int):
     return demand
 
 
-@router.get("/{demand_id}", response_model=schemas.DemandResponse)
-def get_demand(demand_id: int, db: Session = Depends(get_db)):
-    return _get_or_404(db, demand_id)
-
-
 @router.put("/{demand_id}", response_model=schemas.DemandResponse)
 def update_demand(
-    demand_id: int, data: schemas.DemandUpdate, db: Session = Depends(get_db)
+    demand_id: int,
+    demand_update: schemas.DemandUpdate,
+    db: Session = Depends(get_db),
 ):
-    demand = _get_or_404(db, demand_id)
-    return crud.update_demand(db, demand, data)
+    demand = crud.update_demand(db, demand_id, demand_update)
+    if demand is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Demanda não encontrada"
+        )
+    return demand
 
 
 @router.patch("/{demand_id}/status", response_model=schemas.DemandResponse)
@@ -60,11 +62,18 @@ def update_status(
     data: schemas.DemandStatusUpdate,
     db: Session = Depends(get_db),
 ):
-    demand = _get_or_404(db, demand_id)
-    return crud.update_status(db, demand, data.status)
+    demand = crud.update_status(db, demand_id, data.status)
+    if demand is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Demanda não encontrada"
+        )
+    return demand
 
 
 @router.delete("/{demand_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_demand(demand_id: int, db: Session = Depends(get_db)):
-    demand = _get_or_404(db, demand_id)
-    crud.delete_demand(db, demand)
+    deleted = crud.delete_demand(db, demand_id)
+    if not deleted:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Demanda não encontrada"
+        )
