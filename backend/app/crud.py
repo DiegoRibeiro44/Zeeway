@@ -44,6 +44,8 @@ def get_demands_filtered(
     status: str | None = None,
     solicitante: str | None = None,
     impacto: int | None = None,
+    skip: int = 0,
+    limit: int = 100,
 ) -> list[models.Demand]:
     query = db.query(models.Demand)
 
@@ -54,9 +56,12 @@ def get_demands_filtered(
     if impacto is not None:
         query = query.filter(models.Demand.impacto == impacto)
 
-    return query.order_by(
-        _PRIORIDADE.desc(), models.Demand.data_criacao.desc()
-    ).all()
+    return (
+        query.order_by(_PRIORIDADE.desc(), models.Demand.data_criacao.desc())
+        .offset(skip)
+        .limit(limit)
+        .all()
+    )
 
 
 def update_demand(

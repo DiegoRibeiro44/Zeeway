@@ -22,7 +22,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(demands.router, prefix="/api")
+app.include_router(demands.router)
+app.include_router(demands.summary_router)
 
 
 @app.get("/health", tags=["health"])
