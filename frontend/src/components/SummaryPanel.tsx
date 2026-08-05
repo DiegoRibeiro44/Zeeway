@@ -27,7 +27,8 @@ const CARDS: CardConfig[] = [
   { key: "concluidas", label: "Concluídas", icon: "✅", bg: "bg-green-50" },
 ];
 
-const GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4";
+// Mobile: 1 coluna (stack) · Tablet (md): 2x2 · Desktop (lg): 4 em linha.
+const GRID = "grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4";
 
 function SkeletonCards() {
   return (

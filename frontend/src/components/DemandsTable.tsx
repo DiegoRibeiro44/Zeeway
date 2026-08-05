@@ -70,15 +70,19 @@ function DemandRow({
     <tr className={clsx("border-b border-gray-100", busy && "opacity-50")}>
       <td className="px-4 py-3 font-medium text-gray-900">{demand.titulo}</td>
       <td className="px-4 py-3 text-gray-700">{demand.solicitante}</td>
-      <td className="px-4 py-3 text-center text-gray-700">{demand.impacto}</td>
-      <td className="px-4 py-3 text-center text-gray-700">{demand.urgencia}</td>
+      <td className="hidden px-4 py-3 text-center text-gray-700 lg:table-cell">
+        {demand.impacto}
+      </td>
+      <td className="hidden px-4 py-3 text-center text-gray-700 lg:table-cell">
+        {demand.urgencia}
+      </td>
       <td className="px-4 py-3 text-center font-semibold text-gray-900">
         {demand.prioridade}
       </td>
       <td className="px-4 py-3">
         <StatusBadge status={demand.status} />
       </td>
-      <td className="whitespace-nowrap px-4 py-3 text-sm text-gray-600">
+      <td className="hidden whitespace-nowrap px-4 py-3 text-sm text-gray-600 lg:table-cell">
         {formatDate(demand.data_criacao)}
       </td>
       <td className="px-4 py-3">
@@ -241,11 +245,17 @@ export default function DemandsTable({
             <tr>
               <th className="px-4 py-3">Título</th>
               <th className="px-4 py-3">Solicitante</th>
-              <th className="px-4 py-3 text-center">Impacto</th>
-              <th className="px-4 py-3 text-center">Urgência</th>
+              <th className="hidden px-4 py-3 text-center lg:table-cell">
+                Impacto
+              </th>
+              <th className="hidden px-4 py-3 text-center lg:table-cell">
+                Urgência
+              </th>
               <th className="px-4 py-3 text-center">Prioridade</th>
               <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3">Data de criação</th>
+              <th className="hidden px-4 py-3 lg:table-cell">
+                Data de criação
+              </th>
               <th className="px-4 py-3">Ações</th>
             </tr>
           </thead>

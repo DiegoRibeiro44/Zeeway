@@ -127,7 +127,7 @@ export default function HomePage() {
 
   const hasActiveFilters = Object.keys(filters).length > 0;
   const selectClass =
-    "rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none";
+    "w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none md:w-48";
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
@@ -142,10 +142,11 @@ export default function HomePage() {
             </span>
           )}
         </div>
+        {/* Botão no header em tablet/desktop; no mobile vira FAB flutuante. */}
         <button
           type="button"
           onClick={handleCreateDemand}
-          className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          className="hidden rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 md:inline-flex"
         >
           + Nova Demanda
         </button>
@@ -159,8 +160,8 @@ export default function HomePage() {
         />
       </section>
 
-      <section className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4">
-        <div className="flex flex-col">
+      <section className="mb-4 flex flex-col gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 md:flex-row md:flex-wrap md:items-end">
+        <div className="flex w-full flex-col md:w-auto">
           <label
             htmlFor="filter-status"
             className="mb-1 text-xs font-medium text-gray-600"
@@ -188,7 +189,7 @@ export default function HomePage() {
           </select>
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex w-full flex-col md:w-auto">
           <label
             htmlFor="filter-solicitante"
             className="mb-1 text-xs font-medium text-gray-600"
@@ -207,7 +208,7 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex w-full flex-col md:w-auto">
           <label
             htmlFor="filter-impacto"
             className="mb-1 text-xs font-medium text-gray-600"
@@ -237,7 +238,7 @@ export default function HomePage() {
           <button
             type="button"
             onClick={clearFilters}
-            className="rounded border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+            className="w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 md:w-auto"
           >
             Limpar Filtros
           </button>
@@ -266,6 +267,16 @@ export default function HomePage() {
         onStatusChange={handleStatusChange}
         onDelete={handleDeleteDemand}
       />
+
+      {/* Botão de ação flutuante — apenas no mobile. */}
+      <button
+        type="button"
+        onClick={handleCreateDemand}
+        aria-label="Nova demanda"
+        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-2xl font-bold text-white shadow-lg hover:bg-blue-700 md:hidden"
+      >
+        +
+      </button>
 
       <DemandDialog
         isOpen={isDialogOpen}
