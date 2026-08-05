@@ -1,0 +1,68 @@
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.orm import Session
+
+from app import crud, schemas
+from app.database import get_db
+from app.models import DemandStatus
+
+router = APIRouter(prefix="/demands", tags=["demands"])
+
+
+@router.get("", response_model=list[schemas.DemandRead])
+def list_demands(
+    status_filter: DemandStatus | None = Query(None, alias="status"),
+    requester: str | None = Query(None),
+    impact: int | None = Query(None, ge=1, le=5),
+    db: Session = Depends(get_db),
+):
+    return crud.list_demands(
+        db, status=status_filter, requester=requester, impact=impact
+    )
+
+
+@router.get("/summary", response_model=schemas.DemandSummary)
+def get_summary(db: Session = Depends(get_db)):
+    return crud.get_summary(db)
+
+
+@router.post("", response_model=schemas.DemandRead, status_code=status.HTTP_201_CREATED)
+def create_demand(data: schemas.DemandCreate, db: Session = Depends(get_db)):
+    return crud.create_demand(db, data)
+
+
+def _get_or_404(db: Session, demand_id: int):
+    demand = crud.get_demand(db, demand_id)
+    if demand is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Demanda não encontrada"
+        )
+    return demand
+
+
+@router.get("/{demand_id}", response_model=schemas.DemandRead)
+def get_demand(demand_id: int, db: Session = Depends(get_db)):
+    return _get_or_404(db, demand_id)
+
+
+@router.put("/{demand_id}", response_model=schemas.DemandRead)
+def update_demand(
+    demand_id: int, data: schemas.DemandUpdate, db: Session = Depends(get_db)
+):
+    demand = _get_or_404(db, demand_id)
+    return crud.update_demand(db, demand, data)
+
+
+@router.patch("/{demand_id}/status", response_model=schemas.DemandRead)
+def update_status(
+    demand_id: int,
+    data: schemas.DemandStatusUpdate,
+    db: Session = Depends(get_db),
+):
+    demand = _get_or_404(db, demand_id)
+    return crud.update_status(db, demand, data.status)
+
+
+@router.delete("/{demand_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_demand(demand_id: int, db: Session = Depends(get_db)):
+    demand = _get_or_404(db, demand_id)
+    crud.delete_demand(db, demand)

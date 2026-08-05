@@ -3,7 +3,13 @@
     "allow": [
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"initial commit: project scaffold\")"
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"initial commit: project scaffold\")",
+      "Bash(python -m venv .venv)",
+      "Bash(./.venv/Scripts/python.exe -m pip install -q -r requirements.txt)",
+      "Bash(Select-Object -Last 5)",
+      "PowerShell($py = \\(Get-Command py -ErrorAction SilentlyContinue\\); if \\($py\\) { py --version } else { \"py launcher not found\" }; $p = \\(Get-Command python3 -ErrorAction SilentlyContinue\\); if \\($p\\) { $p.Source } else { \"python3 not found\" })",
+      "Bash(git rm *)",
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: setup backend with fastapi and sqlalchemy\")"
     ]
   }
 }
