@@ -15,7 +15,13 @@
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: implement rest api endpoints\")",
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: add pydantic field validators\")",
       "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"test: add priority calculation tests\")",
-      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: setup frontend with nextjs and tailwind\")"
+      "Bash(git -c user.name=\"Diego Ribeiro\" -c user.email=\"riberdiego4@gmail.com\" commit -q -m \"feat: setup frontend with nextjs and tailwind\")",
+      "Bash(docker --version)",
+      "Bash(npm --version)",
+      "Bash(py --version)",
+      "Bash(where python *)",
+      "Bash(where python3 *)",
+      "PowerShell(Get-Command *)"
     ]
   }
 }

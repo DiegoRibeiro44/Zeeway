@@ -87,7 +87,7 @@ export default function DemandDialog({
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Fechar"
-            className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 disabled:opacity-50"
+            className="rounded p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-50"
           >
             <svg
               className="h-5 w-5"

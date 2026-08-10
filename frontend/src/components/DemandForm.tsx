@@ -139,7 +139,7 @@ export default function DemandForm({
     touched[key] && errors[key] ? errors[key] : undefined;
 
   const inputClass =
-    "w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:bg-gray-100";
+    "w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600 disabled:bg-gray-100 disabled:text-gray-500";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -194,7 +194,7 @@ export default function DemandForm({
         />
         <div className="mt-1 flex justify-between text-xs">
           <span className="text-red-600">{showError("descricao") ?? ""}</span>
-          <span className="text-gray-400">{values.descricao.length}/1000</span>
+          <span className="text-gray-500">{values.descricao.length}/1000</span>
         </div>
       </div>
 
@@ -271,17 +271,17 @@ export default function DemandForm({
         </div>
       </div>
 
-      <p className="text-sm text-gray-600">
+      <p className="text-sm text-gray-700">
         Prioridade estimada:{" "}
         <span className="font-semibold text-gray-900">{prioridadePreview}</span>{" "}
-        <span className="text-xs text-gray-400">(confirmada pelo servidor)</span>
+        <span className="text-xs text-gray-500">(confirmada pelo servidor)</span>
       </p>
 
       <div className="flex items-center gap-3 pt-2">
         <button
           type="submit"
           disabled={isLoading || !isValid}
-          className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoading ? "Salvando..." : initialData ? "Salvar" : "Cadastrar demanda"}
         </button>

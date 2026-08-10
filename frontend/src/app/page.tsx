@@ -133,7 +133,7 @@ export default function HomePage() {
 
   const hasActiveFilters = Object.keys(filters).length > 0;
   const selectClass =
-    "w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none md:w-48";
+    "w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-500 focus:border-blue-600 focus:outline-none md:w-48";
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
@@ -143,7 +143,7 @@ export default function HomePage() {
             Painel de Demandas
           </h1>
           {isRefreshing && (
-            <span className="text-xs text-gray-400" role="status">
+            <span className="text-xs text-gray-500" role="status">
               atualizando…
             </span>
           )}
@@ -152,7 +152,7 @@ export default function HomePage() {
         <button
           type="button"
           onClick={handleCreateDemand}
-          className="hidden rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 md:inline-flex"
+          className="hidden rounded bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 md:inline-flex"
         >
           + Nova Demanda
         </button>
@@ -280,7 +280,7 @@ export default function HomePage() {
         type="button"
         onClick={handleCreateDemand}
         aria-label="Nova demanda"
-        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-2xl font-bold text-white shadow-lg hover:bg-blue-700 md:hidden"
+        className="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-blue-700 text-2xl font-bold text-white shadow-lg hover:bg-blue-800 md:hidden"
       >
         +
       </button>

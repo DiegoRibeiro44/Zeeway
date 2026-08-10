@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/*
+ * Tema claro fixo e proposital: o app não acompanha o dark mode do SO.
+ * Sem isso, inputs sem cor de texto explícita herdavam a cor clara do body
+ * em telas com SO em modo escuro, ficando quase ilegíveis sobre fundo branco.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -12,11 +17,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {

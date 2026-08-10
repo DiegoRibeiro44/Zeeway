@@ -98,7 +98,7 @@ function DemandRow({
             onChange={(e) =>
               onStatusChange(demand.id, e.target.value as DemandStatus)
             }
-            className="rounded border border-gray-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none disabled:cursor-not-allowed"
+            className="rounded border border-gray-300 bg-white px-2 py-1 text-sm text-gray-900 focus:border-blue-600 focus:outline-none disabled:cursor-not-allowed disabled:text-gray-500"
           >
             {DEMAND_STATUS.map((s) => (
               <option key={s} value={s}>
