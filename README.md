@@ -231,12 +231,4 @@ O código gerado foi revisado linha a linha, com ajustes para manter coerência 
 
 **Total: ~2h 20min**
 
-## 📝 Notas Finais
-
-A aplicação está pronta para produção com ajustes mínimos (adicionar autenticação, configurar PostgreSQL, setup de CI/CD).
-
-A simplicidade foi priorizada conforme requisito: decisões bem justificadas > sobre-engenharia.
-
 ---
-
-**Boa sorte no desafio! 🎯**
