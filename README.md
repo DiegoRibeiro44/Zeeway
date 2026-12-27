@@ -28,8 +28,8 @@ Aplicação web full-stack para uma equipe de produto **registrar, organizar e p
 ## 🚀 Instalação e Execução Local
 
 ### Pré-requisitos
-- Node.js 18+
-- Python 3.9+
+- Node.js 20.9+ (exigido pelo Next.js 16)
+- Python 3.10, 3.11 ou 3.12 (o código não roda no 3.9, e as versões fixadas em `requirements.txt` não instalam no 3.13)
 - pip e npm
 - Git
 
@@ -64,6 +64,8 @@ Aplicação web full-stack para uma equipe de produto **registrar, organizar e p
 
    A API estará disponível em: http://localhost:8000
    Documentação interativa: http://localhost:8000/docs
+
+> O CORS aceita apenas as origens de `CORS_ORIGINS` (separadas por vírgula, padrão `http://localhost:3000`). Se o frontend rodar em outro endereço ou porta, ajuste a variável no ambiente ou em `backend/.env` (modelo em `backend/.env.example`).
 
 ### Frontend
 
@@ -111,7 +113,8 @@ zeeway-demands/
 │   │       └── demands.py   # Endpoints REST
 │   ├── tests/
 │   │   ├── test_priority.py # Testes da regra de prioridade
-│   │   └── test_api.py      # Testes de integração dos endpoints
+│   │   ├── test_api.py      # Testes de integração dos endpoints
+│   │   └── test_cors.py     # Testes da configuração de CORS
 │   ├── requirements.txt
 │   ├── Dockerfile
 │   └── .env.example

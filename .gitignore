@@ -21,6 +21,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # ---- Geral ----
+.claude/settings.local.json
 .idea/
 .vscode/
 *.log

@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import demands
+from app.config import settings
 from app.database import Base, engine
 
 # Cria as tabelas no startup (abordagem simples e adequada ao escopo do desafio;
@@ -13,11 +14,12 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# CORS liberado para desenvolvimento local (front Next.js em outra porta).
+# CORS restrito às origens configuradas em CORS_ORIGINS (padrão: front local).
+# A API não usa cookies nem autenticação, então credenciais ficam desabilitadas.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=settings.cors_origins_list,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )

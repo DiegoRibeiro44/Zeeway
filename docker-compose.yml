@@ -5,6 +5,8 @@ services:
       - "8000:8000"
     environment:
       DATABASE_URL: sqlite:///./database.db
+      # Origens do navegador autorizadas no CORS (separadas por vírgula).
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
     volumes:
       - ./backend:/app
       # Volume anônimo: impede que a .venv do host (binários do SO local)
